@@ -18,7 +18,10 @@
 - [1.8. Inflation-Proof Bonds](#18-inflation-proof-bonds)
 - [1.9. Forwards And Futures](#19-forwards-and-futures)
     - [1.9.1. The No-Arbitrage Principle](#191-the-no-arbitrage-principle)
-
+- [1.10. More About Futures](#110-more-about-futures)
+    - [1.10.1. Commodity Futures](#1101-commodity-futures)
+    - [1.10.2. FX Futures](#1102-fx-futures)
+    - [1.10.3. Index Futures](#1103-index-futures)
 ---
 
 ## 1.2. Equities ##
@@ -322,7 +325,7 @@ $$
 \int \frac{1}{M} \ dM &= \int r \ dt \\
 \implies \quad \ln|M| &= rt + \ln(k) \\
 \implies M(t) &= ke^{rt} \\
-\text{finding the constant of integration } k \text{ at } t=0: \\
+\text{finding the constant of integration } k \text{ at } t=0 &: \\
 \implies M(0) &= ke^{r(0)} \\
 \implies M(0) &= k \\
 \implies M(t) &= M(0)e^{rt}
@@ -422,7 +425,7 @@ Interest rates have an important relationship with inflation:
 - The price is set at the time that the forward contract is entered into.
 - The transaction takes place on a future date (**delivery date** / **maturity** of contract).
 - Contracts are customised to suit the two parties.
-- They are traded over-the-counter (OTC), rather than on an exchange.
+- They are traded **over-the-counter (OTC)**, rather than on an exchange.
 
 **Futures contract:** similar to a forward contract except that it is standardised and traded on an organised exchange.
 - The price is set at the time that the futures contract is entered into.
@@ -484,12 +487,12 @@ In other words, the current value of an asset ($V_0$) is equal to the sum of all
 A forward contract entitles one to $S(T) - F$ at expiry (which is unknown). We can eliminate all randomness as follows:
 1. Enter into the forward contract.
 2. Simultaneously sell the asset (going short).
-    - We now have $S(T)$ in cash, a forward contract and a short asset position.
+    - We now have $S(t)$ in cash, a forward contract and a short asset position.
 3. Put the cash in a bank / investment to receive interest / appreciation respectively.
-4. At maturity we hand over $F$ and receive the asset which cancels the short asset position regardless of the value at $T$ ($S(T)$).
+4. At maturity we hand over $F$ and receive the asset which cancels the short asset position regardless of the value at $T$, $S(T)$.
     - Here, we are left with a guaranteed $-F$ in cash as well as the money invested.
 
-A continuously  compounded initial investment ($S(t)$) has a value at maturity of:
+A continuously  compounded initial investment of $S(t)$ has a value at maturity of:
 
 $$ S(t)e^{r(T-t)} $$
 
@@ -501,12 +504,12 @@ Since the initial portfolio value is zero and the final value is predictable, th
 
 $$ F = S(t)e^{r(T-t)} $$
 
-This is the relationship between the **spot price** ($S(t)$) and the **forward price** ($F$).
+This is the relationship between the **spot price** $S(t)$ and the **forward price** $F$.
 
-Cashflows in a hedged portfolio of asset and forward:
+**Cashflows in a hedged portfolio of asset and forward:**
 
 |   Holding  |  Worth today ($t$) |  Worth at maturity ($T$) |
-|------------|--------------------|------------------------|
+|------------|:------------------:|------------------------|
 |   Forward  | $0$ | $S(T) - F$ |
 |  $-$ Stock | $-S(t)$ | $-S(T)$ |
 |    Cash    | $S(t)$ | $S(T)e^{r(T-t)}$ |
@@ -518,3 +521,97 @@ Cashflows in a hedged portfolio of asset and forward:
 **$-$ Stock:** short selling the stock.
 
 
+
+## 1.10. More About Futures ##
+
+**Futures** are usually traded through an exchange. This means that they are **very liquid** instruments and have lots of rules and regulations surrounding them.
+
+**Liquid / High liquidity:** assets that can be converted into cash quickly and easily. Examples:
+- Cash, current / savings account, certificates of deposit (CDs), publicly-traded stocks, bonds, treasury bills, etc.
+
+**Illiquid / Low liquidity:** assets that take time to sell / require a steep discount to sell fast due to: limited buyers, transfer restrictions or complex valuations. Examples:
+- Real estate / infrastructure, private equity, venture capital, collectibles, art, vehicles, over-the-counter (OTC) stocks, equipment, specialised machinery, inventory, etc.
+
+Key characteristics of a futures contract:
+
+**A. Available assets**<br>
+A futures contract will specify the asset being traded, its required grade or quality as well as the quantity that must be delivered.
+
+**B. Delivery and settlement**<br>
+The futures contract will specify when the asset is to be delivered.
+
+**C. Margin**<br>
+Futures contracts are settled each day in a process called **marking to market (MTM)**.
+
+To reduce the likelihood of one party defaulting or being unable / unwilling to pay, the exchanges insist on traders depositing a sum of money to cover changes in the value of their positions. This money is deposited in a **margin account**. As the position is marked to market daily, money is deposited or withdrawn from this margin account.
+
+Margin comes in two forms, the **initial margin** and **maintenance margin**.
+
+**Initial margin:** the amount deposited at the initiation of the contract.
+
+**Maintenance margin:** the minimum amount of money an investor must keep in their margin account when holding a futures contract.
+
+**Note:** If the account balance falls below this minimum level due to losses, the investor will receive a **margin call**, requiring them to deposit additional funds (or equivalent in bonds, stocks, etc.) to bring the balance back up to the required level. The levels of these margins vary from market to market.
+
+
+
+## 1.10.1. Commodity Futures ##
+
+Unlike other financial assets such as shares, commodities have storage costs and practical benefits from physically owning them. This means their futures prices don't always follow / obey the no-arbitrage law.
+
+There are two opposing forces:
+
+**A. Storage costs (push futures prices up):**<br>
+If you physically own a commodity, you have to pay to store it. The holder of the futures contract must compensate the holder of the commodity for their storage costs. Storage costs are represented by $s$, which is added to the risk-free interest rate $r$.
+
+**B. Convenience yield (push futures prices down):**<br>
+Owning a physical commodity can provide benefits that simply holding a futures contract cannot. This benefit is called the convenience yield, represented by $c$. 
+
+When convenience yield increases, investors and businesses receive greater value from holding the physical commodity today rather than agreeing to receive it in the future. This makes the **spot price** of the commodity more valuable relative to the **futures price**, reducing the price of the futures contracts.
+
+**Combining these effects yields:**
+
+$$ F = S(t)e^{(r+s-c)(T-t)} $$
+
+**Contango:**<br>
+
+$$ F > S(t)e^{r(T-t)} $$
+
+The combined effect of storage costs is greater than the convenience yield, i.e. it costs a lot to store the commodity and there is relatively little benefit to holding it physically.
+
+**Backwardation:**<br>
+
+$$ F < S(t)e^{r(T-t)} $$
+
+The convenience yield is greater than the storage costs.
+
+Convenience yield generally increases when the physical commodity becomes scarce or difficult to obtain. Factors that contribute to this include:
+- **Low inventory levels:** inventories fall below normal levels relative to demand
+- **Supply disruptions:** unexpected events that interrupt the production or transportation of a commodity
+- **Unexpected demand:** demand increases suddenly beyond what the market had anticipated
+- **Shortages:** available supply is insufficient to meet current demand
+- **Limited availability:** geographical, logistical or market constraints that limit access to the commodity
+
+
+
+## 1.10.2. FX Futures ##
+
+Unlike physical assets, currencies do not incur storage costs. Therefore the standard no-arbitrage relationship must be modified to incorporate the interest earned on the foreign currency $r_f$:
+
+$$ F = S(t)e^{(r-r_f)(T-t)} $$
+
+Holding foreign currency allows investors to earn a return at the **foreign interest rate** $r_f$.
+
+An increase in the foreign interest rate makes holding foreign currency more attractive, as investors can earn a higher return on their holdings. This makes holding foreign currency more beneficial than agreeing to purchase it at a future date. Therefore, the futures price must fall to maintain the no-arbitrage relationship.
+
+
+
+## 1.10.3. Index Futures ##
+
+Although no storage costs need to be considered, dividends paid by stocks must be factored into the calculation of the futures price (where $q$ is the **dividend yield**):
+
+$$ F = S(t)e^{(r-q)(T-t)} $$
+
+Owning shares in an index allows investors to benefit from rising share prices, while also receiving dividend payments from the underlying companies.
+
+If you hold a futures contract rather than the underlying shares, you are not entitled to receive the dividends. Futures must therefore be priced lower to reflect the dividends that shareholders would otherwise receive.
